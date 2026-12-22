@@ -104,45 +104,11 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
 /* ---------- hero ---------- */
 
 function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      video.pause();
-      setIsPlaying(false);
-    }
-  }, []);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#090a09] pt-28 pb-10 sm:pt-32">
       {/* Full-bleed background video */}
       <div className="absolute inset-0">
         <video
-          ref={videoRef}
           src={HERO_VIDEO_SRC}
           autoPlay
           loop
@@ -199,7 +165,7 @@ function Hero() {
             </Reveal>
           </div>
 
-          {/* Right-side minimal video controls & badges */}
+          {/* Right-side badges */}
           <Reveal delay={300} className="flex flex-col items-start gap-4 lg:items-end">
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <div className="rounded-2xl border border-white/15 bg-black/50 px-4 py-3 backdrop-blur-md">
@@ -210,45 +176,6 @@ function Hero() {
                 <div className="font-display text-lg font-bold text-volt">All-India</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-white/60">Oxygen-packed courier</div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={togglePlayback}
-                aria-label={isPlaying ? "Pause background video" : "Play background video"}
-                className="flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-white/85 backdrop-blur-md transition hover:border-volt/60 hover:text-volt"
-              >
-                {isPlaying ? (
-                  <>
-                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
-                    Pause
-                  </>
-                ) : (
-                  <>
-                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z" /></svg>
-                    Play
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute background video" : "Mute background video"}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/55 text-white/85 backdrop-blur-md transition hover:border-volt/60 hover:text-volt"
-              >
-                {isMuted ? (
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M11 5 6 9H2v6h4l5 4V5Z" />
-                    <path d="m22 9-6 6M16 9l6 6" />
-                  </svg>
-                ) : (
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M11 5 6 9H2v6h4l5 4V5Z" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                )}
-              </button>
             </div>
           </Reveal>
         </div>
