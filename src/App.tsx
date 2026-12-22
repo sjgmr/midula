@@ -5,9 +5,8 @@ import {
   type FishCategory, type FishItem,
 } from "./data/farmData";
 
-const HERO_IMG = "https://images.pexels.com/photos/16060331/pexels-photo-16060331.jpeg?auto=compress&cs=tinysrgb&w=1400";
-const HERO_IMG_2 = "https://images.pexels.com/photos/2564496/pexels-photo-2564496.jpeg?auto=compress&cs=tinysrgb&w=800";
 const STORY_IMG = "https://images.pexels.com/photos/38852348/pexels-photo-38852348.jpeg?auto=compress&cs=tinysrgb&w=1000";
+const HERO_VIDEO_SRC = "./hero-video.mp4";
 const DEFAULT_WA = buildWhatsAppUrl("Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details.");
 
 /* ---------- primitives ---------- */
@@ -105,25 +104,76 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
 /* ---------- hero ---------- */
 
 function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      video.pause();
+      setIsPlaying(false);
+    }
+  }, []);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
   return (
-    <section id="top" className="grain relative overflow-hidden pt-32 pb-10 sm:pt-36">
-      <div className="pointer-events-none absolute -top-52 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-volt/10 blur-[140px]" />
-      <div className="pointer-events-none absolute right-[-10rem] top-40 h-[24rem] w-[24rem] rounded-full bg-emerald-500/10 blur-[120px]" />
-      <div className="relative mx-auto max-w-7xl px-5">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#090a09] pt-28 pb-10 sm:pt-32">
+      {/* Full-bleed background video */}
+      <div className="absolute inset-0">
+        <video
+          ref={videoRef}
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Midhula Farm Hut cinematic ornamental fish video"
+          className="h-full w-full object-cover object-center"
+        />
+        {/* Layered cinematic overlays for crisp text legibility & seamless page blend */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#090a09]/92 via-[#090a09]/55 to-[#090a09]/15" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a09] via-[#090a09]/35 to-[#090a09]/60" />
+        <div className="pointer-events-none absolute -top-40 left-1/4 h-[30rem] w-[48rem] rounded-full bg-volt/10 blur-[150px]" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-10 sm:pt-16">
+        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-volt" /> Nooluvally · Chembuchira · Thrissur — Open 24 hrs
               </span>
             </Reveal>
             <Reveal delay={100}>
-              <h1 className="mt-6 font-display text-[2.9rem] font-bold leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-[4.6rem]">
+              <h1 className="mt-6 font-display text-[2.85rem] font-bold leading-[0.98] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-[4.8rem]">
                 Healthy ornamental fish, <span className="text-volt">bred with love</span> in Thrissur.
               </h1>
             </Reveal>
             <Reveal delay={200}>
-              <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/60">
+              <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/80 drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
                 Midhula Farm Hut is an ornamental &amp; edible fish breeding farm — guppies, platies, cichlids, bettas, shrimps, monster fish and live feeds — with oxygen-packed delivery across Kerala &amp; all of India.
               </p>
             </Reveal>
@@ -132,7 +182,7 @@ function Hero() {
                 <a href="#fish" className="flex items-center gap-2 rounded-full bg-volt px-7 py-3.5 text-[15px] font-bold text-black shadow-[0_0_40px_rgba(198,255,74,0.3)] transition hover:-translate-y-0.5 hover:brightness-105">
                   Browse collection <Arrow className="h-4 w-4" />
                 </a>
-                <a href={DEFAULT_WA} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-[15px] font-semibold text-white transition hover:border-volt/50 hover:text-volt">
+                <a href={DEFAULT_WA} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-7 py-3.5 text-[15px] font-semibold text-white backdrop-blur-md transition hover:border-volt/60 hover:text-volt">
                   <WaIcon className="h-4 w-4" /> Enquire on WhatsApp
                 </a>
               </div>
@@ -141,41 +191,72 @@ function Hero() {
               <div className="mt-10 grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
                 {[["91.6K", "YouTube subs"], ["729", "Malayalam guides"], ["4.7★", "Google · 120 reviews"], ["4.6★", "Justdial · 121 ratings"]].map(([n, l]) => (
                   <div key={l}>
-                    <div className="font-display text-[22px] font-bold text-volt">{n}</div>
-                    <div className="mt-0.5 font-mono text-[10.5px] uppercase tracking-wider text-white/45">{l}</div>
+                    <div className="font-display text-[22px] font-bold text-volt drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">{n}</div>
+                    <div className="mt-0.5 font-mono text-[10.5px] uppercase tracking-wider text-white/65">{l}</div>
                   </div>
                 ))}
               </div>
             </Reveal>
           </div>
 
-          <Reveal delay={250} className="relative">
-            <div className="relative">
-              <div className="overflow-hidden rounded-[28px] border border-white/10">
-                <img src={HERO_IMG} alt="Schooling ornamental fish in a planted tank" className="hero-zoom aspect-[4/5] w-full object-cover sm:aspect-[5/5]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/70 via-transparent to-transparent" />
-              </div>
-              <span className="absolute left-0 top-0 rounded-br-3xl bg-[#090a09] px-5 py-2.5 font-mono text-sm text-white">01</span>
-              <a href={DEFAULT_WA} target="_blank" rel="noreferrer" className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur transition hover:bg-volt hover:text-black"><Arrow className="h-5 w-5" /></a>
-              <div className="floaty absolute -left-4 top-10 rounded-2xl border border-white/10 bg-[#101211]/95 px-4 py-3 shadow-2xl backdrop-blur sm:-left-8">
+          {/* Right-side minimal video controls & badges */}
+          <Reveal delay={300} className="flex flex-col items-start gap-4 lg:items-end">
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <div className="rounded-2xl border border-white/15 bg-black/50 px-4 py-3 backdrop-blur-md">
                 <div className="font-display text-lg font-bold text-white">28.7K+</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-white/50">Instagram family</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-white/60">Instagram family</div>
               </div>
-              <div className="floaty absolute -right-3 bottom-24 rounded-2xl border border-volt/30 bg-[#101211]/95 px-4 py-3 shadow-2xl backdrop-blur sm:-right-6" style={{ animationDelay: "1.5s" }}>
+              <div className="rounded-2xl border border-volt/35 bg-black/50 px-4 py-3 backdrop-blur-md">
                 <div className="font-display text-lg font-bold text-volt">All-India</div>
-                <div className="font-mono text-[10px] uppercase tracking-wider text-white/50">Oxygen-packed courier</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-white/60">Oxygen-packed courier</div>
               </div>
-              <div className="absolute -bottom-8 -left-6 hidden w-44 overflow-hidden rounded-2xl border-4 border-[#090a09] shadow-2xl sm:block">
-                <img src={HERO_IMG_2} alt="Betta fish" className="aspect-square w-full object-cover" />
-              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={togglePlayback}
+                aria-label={isPlaying ? "Pause background video" : "Play background video"}
+                className="flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-white/85 backdrop-blur-md transition hover:border-volt/60 hover:text-volt"
+              >
+                {isPlaying ? (
+                  <>
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+                    Pause
+                  </>
+                ) : (
+                  <>
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z" /></svg>
+                    Play
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? "Unmute background video" : "Mute background video"}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/55 text-white/85 backdrop-blur-md transition hover:border-volt/60 hover:text-volt"
+              >
+                {isMuted ? (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+                    <path d="m22 9-6 6M16 9l6 6" />
+                  </svg>
+                ) : (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                )}
+              </button>
             </div>
           </Reveal>
         </div>
 
         {/* marquee */}
         <Reveal delay={150}>
-          <div className="mt-16 overflow-hidden rounded-full border border-white/10 bg-white/[0.03] py-3.5">
-            <div className="marquee-track flex w-max gap-8 whitespace-nowrap px-4 font-mono text-[12px] uppercase tracking-[0.2em] text-white/50">
+          <div className="mt-12 overflow-hidden rounded-full border border-white/15 bg-black/45 py-3.5 backdrop-blur-md sm:mt-16">
+            <div className="marquee-track flex w-max gap-8 whitespace-nowrap px-4 font-mono text-[12px] uppercase tracking-[0.2em] text-white/65">
               {Array.from({ length: 2 }).map((_, k) => (
                 <span key={k} className="flex gap-8">
                   {["Fancy Guppies", "Red Platy", "Polar Blue Cichlids", "Swordtails", "Bettas", "Zebra Fish", "Shrimps & Crabs", "Koi Carp", "Monster Fish", "Moina Culture", "Artemia Feeds", "Aquaculture Consultancy"].map((t) => (

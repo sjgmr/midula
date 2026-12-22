@@ -39,9 +39,6 @@ body {
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
 
-@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
-.hero-zoom { animation: heroZoom 8s ease-out forwards; }
-
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee 28s linear infinite; }
 
@@ -61,5 +58,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .floaty, .hero-zoom, .marquee-track, .pulse-dot { animation: none; }
+  .floaty, .marquee-track, .pulse-dot { animation: none; }
 }
