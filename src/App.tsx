@@ -7,6 +7,7 @@ import {
 
 const STORY_IMG = "https://images.pexels.com/photos/38852348/pexels-photo-38852348.jpeg?auto=compress&cs=tinysrgb&w=1000";
 const HERO_VIDEO_SRC = "./hero-video.mp4";
+const LOGO_SRC = "./logo.jpg";
 const DEFAULT_WA = buildWhatsAppUrl("Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details.");
 
 /* ---------- primitives ---------- */
@@ -20,12 +21,6 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   }, []);
   return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
-
-const Fish = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 64 32" className={className} fill="currentColor" aria-hidden>
-    <path d="M2 16c8-10 22-14 36-10 6 2 11 5 14 10-3 5-8 8-14 10C24 30 10 26 2 16Zm40-3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM52 16l10-10v20L52 16Z" />
-  </svg>
-);
 
 const WaIcon = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -73,7 +68,7 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-white/10 bg-[#090a09]/85 py-3 backdrop-blur-xl" : "border-b border-white/10 bg-[#090a09]/60 py-4 backdrop-blur-md"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5">
         <a href="#top" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-volt text-black"><Fish className="h-4 w-4" /></span>
+          <img src={LOGO_SRC} alt="Midhula Farm Hut logo" className="h-10 w-10 rounded-full object-cover ring-1 ring-white/20" />
           <span className="font-display text-[17px] font-700 font-bold leading-none text-white">Midhula Farm Hut</span>
         </a>
         <nav className="hidden items-center gap-7 xl:flex">
@@ -603,7 +598,7 @@ function Footer() {
     <footer className="border-t border-white/10 py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 md:flex-row">
         <div className="flex items-center gap-2.5 text-white">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-volt text-black"><Fish className="h-3.5 w-3.5" /></span>
+          <img src={LOGO_SRC} alt="Midhula Farm Hut logo" className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20" />
           <span className="font-display text-[16px] font-bold">Midhula Farm Hut</span>
         </div>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-white/50">
