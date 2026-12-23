@@ -241,11 +241,27 @@ function Hero() {
     <section
       id="top"
       aria-label="Midhula Farm Hut Hero"
-      className="hero-backdrop relative flex min-h-[70svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[76svh] sm:pt-24 sm:pb-7 lg:min-h-[82svh]"
+      className="hero-backdrop relative flex min-h-[68svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[72svh] sm:pt-24 sm:pb-7 lg:min-h-[78svh] lg:max-h-[86svh] xl:min-h-[580px]"
     >
-      {/* Original Hero Content — video blended cleanly into dark background on the right */}
+      {/* Full-bleed video sized proportionally to 16:9 so fish are framed naturally without over-zooming */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <video
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Midhula Farm Hut ornamental fish swimming"
+          className="hero-video-frame h-full w-full object-cover object-center opacity-100"
+        />
+        {/* Light bottom-only scrim keeps the animated video vivid and text crisp */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/85 via-[#090a09]/18 to-[#090a09]/20" />
+      </div>
+
+      {/* Original Hero Content — zero address, compact vertical rhythm */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <div className="grid items-end gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
           <div className="max-w-2xl">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-black/35 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.22em] text-volt backdrop-blur-md">
@@ -285,67 +301,53 @@ function Hero() {
                 </a>
               </div>
             </Reveal>
-
-            {/* Original compact volt-accented Community Pulse card */}
-            <Reveal delay={240}>
-              <div className="glass-panel mt-5 max-w-md rounded-2xl p-4 sm:rounded-3xl sm:p-5" aria-label="Farm community stats">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-volt">
-                    Farm Pulse
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-white/70">
-                    <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-volt" /> All-India Courier
-                  </span>
-                </div>
-                <div className="mt-3.5 grid grid-cols-3 gap-2 text-center sm:gap-3">
-                  <div>
-                    <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
-                      91.6K
-                    </div>
-                    <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
-                      YouTube
-                    </div>
-                  </div>
-                  <div className="border-x border-white/10 px-1">
-                    <div className="font-display text-[19px] font-bold leading-tight text-volt sm:text-[22px]">
-                      4.7★
-                    </div>
-                    <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
-                      Google
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
-                      28.7K+
-                    </div>
-                    <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
-                      Instagram
-                    </div>
-                  </div>
-                </div>
-                <a
-                  href="#fish"
-                  className="mt-4 flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium text-white/90 transition hover:border-volt/50 hover:text-volt"
-                >
-                  <span>{FISH_COLLECTION.length} varieties available</span>
-                  <Arrow className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </Reveal>
           </div>
 
-          {/* Right-side video with background removed using screen blend mode (matching midhulafarm-nine.vercel.app) */}
-          <Reveal delay={200} className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <video
-              src={HERO_VIDEO_SRC}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-label="Midhula Farm Hut ornamental fish swimming"
-              className="hero-video h-auto w-full"
-            />
+          {/* Original compact volt-accented Community Pulse card */}
+          <Reveal delay={220}>
+            <div className="glass-panel rounded-2xl p-4 sm:rounded-3xl sm:p-5" aria-label="Farm community stats">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-volt">
+                  Farm Pulse
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-white/70">
+                  <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-volt" /> All-India Courier
+                </span>
+              </div>
+              <div className="mt-3.5 grid grid-cols-3 gap-2 text-center sm:gap-3">
+                <div>
+                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
+                    91.6K
+                  </div>
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
+                    YouTube
+                  </div>
+                </div>
+                <div className="border-x border-white/10 px-1">
+                  <div className="font-display text-[19px] font-bold leading-tight text-volt sm:text-[22px]">
+                    4.7★
+                  </div>
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
+                    Google
+                  </div>
+                </div>
+                <div>
+                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
+                    28.7K+
+                  </div>
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
+                    Instagram
+                  </div>
+                </div>
+              </div>
+              <a
+                href="#fish"
+                className="mt-4 flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium text-white/90 transition hover:border-volt/50 hover:text-volt"
+              >
+                <span>{FISH_COLLECTION.length} varieties available</span>
+                <Arrow className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </Reveal>
         </div>
 
