@@ -52,13 +52,16 @@ body {
   display: none;
 }
 
-/* Hero video framing: full-bleed, bright, properly proportioned */
+/* Hero video: remove dark background cleanly via screen blend mode + vertical feather */
 .hero-backdrop {
   background: #090a09;
 }
 
-.hero-video-frame {
-  filter: brightness(1.22) contrast(1.05) saturate(1.1);
+.hero-video {
+  filter: contrast(1.1) brightness(1.35);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(transparent, #000 6% 94%, transparent);
+  mask-image: linear-gradient(transparent, #000 6% 94%, transparent);
 }
 
 .glass-panel {
