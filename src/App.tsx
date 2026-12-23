@@ -14,8 +14,6 @@ import {
 
 const STORY_IMG =
   "https://images.pexels.com/photos/38852348/pexels-photo-38852348.jpeg?auto=compress&cs=tinysrgb&w=1000";
-const SHIPPING_IMG =
-  "https://images.pexels.com/photos/32072434/pexels-photo-32072434.jpeg?auto=compress&cs=tinysrgb&w=1000";
 const HERO_VIDEO_SRC = "./hero-video.mp4";
 const LOGO_SRC = "./logo.jpg";
 const DEFAULT_WA = buildWhatsAppUrl(
@@ -97,11 +95,11 @@ function Kicker({ children }: { children: ReactNode }) {
 }
 
 const NAV: [string, string][] = [
-  ["Collection", "#fish"],
-  ["Live Delivery", "#shipping"],
-  ["Reviews", "#reviews"],
+  ["Varieties", "#fish"],
+  ["Why Us", "#why"],
+  ["How to Order", "#order"],
   ["Guides", "#guides"],
-  ["Our Farm", "#story"],
+  ["Our Story", "#story"],
   ["Contact", "#contact"],
 ];
 
@@ -123,7 +121,7 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-white/10 bg-[#090a09]/88 py-2.5 backdrop-blur-xl"
-          : "border-b border-white/5 bg-[#090a09]/35 py-3 backdrop-blur-md"
+          : "border-b border-white/5 bg-[#090a09]/30 py-3 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -131,14 +129,14 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
           <img
             src={LOGO_SRC}
             alt="Midhula Farm Hut logo"
-            className="h-9 w-9 rounded-full object-cover ring-1 ring-white/25 sm:h-10 sm:w-10"
+            className="h-9 w-9 rounded-full object-cover ring-1 ring-volt/40 sm:h-10 sm:w-10"
           />
           <div className="flex flex-col">
             <span className="font-display text-[15.5px] font-bold leading-none text-white sm:text-[17px]">
               Midhula Farm Hut
             </span>
-            <span className="mt-0.5 hidden font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/55 sm:block">
-              Ornamental Fish Farm
+            <span className="mt-0.5 hidden font-mono text-[9.5px] uppercase tracking-[0.2em] text-volt/85 sm:block">
+              Ornamental Fish &amp; Live Feeds
             </span>
           </div>
         </a>
@@ -221,7 +219,7 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
   );
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (original Midhula identity) ---------- */
 
 function Hero() {
   const marqueeItems = [
@@ -245,9 +243,9 @@ function Hero() {
       aria-label="Midhula Farm Hut Hero"
       className="hero-backdrop relative flex min-h-[72svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[78svh] sm:pt-24 sm:pb-7 lg:min-h-[84svh]"
     >
-      {/* Scaled-down bright video stage so fish appear smaller & vivid on every viewport */}
+      {/* Bright, scaled-down hero video with seamless feathered edges */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-        <div className="relative h-full w-full max-w-[1160px] flex items-center justify-center px-0 sm:px-4">
+        <div className="relative flex h-full w-full max-w-[1160px] items-center justify-center px-0 sm:px-4">
           <video
             src={HERO_VIDEO_SRC}
             autoPlay
@@ -256,45 +254,45 @@ function Hero() {
             playsInline
             preload="auto"
             aria-label="Midhula Farm Hut ornamental fish swimming"
-            className="hero-video-frame h-auto w-[92%] max-h-[76%] rounded-none object-contain opacity-100 sm:w-[82%] md:w-[76%] lg:w-[72%] xl:w-[68%]"
+            className="hero-video-frame h-auto max-h-[76%] w-[92%] object-contain opacity-100 sm:w-[82%] md:w-[76%] lg:w-[72%] xl:w-[68%]"
           />
         </div>
-        {/* Subtle bottom-only scrim for text legibility without darkening the bright hero video */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/85 via-[#090a09]/14 to-transparent" />
+        {/* Light bottom-only scrim keeps the animated video vivid and text crisp */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/82 via-[#090a09]/12 to-transparent" />
         <div className="absolute -top-28 left-1/2 h-[22rem] w-[42rem] -translate-x-1/2 rounded-full bg-volt/10 blur-[120px]" />
       </div>
 
-      {/* Reference-inspired 2-column bottom-aligned hero layout with compact spacing */}
+      {/* Original Hero Content — zero address, compact vertical rhythm */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-end gap-5 lg:grid-cols-[1.22fr_0.78fr] lg:gap-8">
+        <div className="grid items-end gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/95 backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-black/35 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.22em] text-volt backdrop-blur-md">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-volt" />
-                Ornamental Fish Farm · Live Feeds
+                Ornamental Fish &amp; Live Feeds
               </span>
             </Reveal>
 
-            <Reveal delay={80}>
-              <h1 className="hero-text-shadow mt-3.5 font-display text-[clamp(2.15rem,5.2vw,4.35rem)] font-bold leading-[1.02] tracking-tight text-white">
-                Healthy ornamental fish, <span className="text-volt">straight from our farm.</span>
+            <Reveal delay={70}>
+              <h1 className="hero-text-shadow mt-3.5 font-display text-[clamp(2.2rem,5.4vw,4.6rem)] font-bold leading-[1.0] tracking-tight text-white">
+                Living colour, <span className="text-volt">raised with care.</span>
               </h1>
             </Reveal>
 
-            <Reveal delay={150}>
+            <Reveal delay={140}>
               <p className="hero-text-shadow mt-3 max-w-xl text-[clamp(0.92rem,1.2vw,1.06rem)] leading-relaxed text-white/90">
-                Fancy guppies, platies, cichlids, bettas, shrimps, monster fish and live feeds —
-                safely oxygen-packed and delivered across Kerala &amp; India.
+                From fancy guppies and show bettas to shrimps, monster fish and live Moina cultures
+                — bred naturally and shipped oxygen-packed across Kerala &amp; India.
               </p>
             </Reveal>
 
-            <Reveal delay={220}>
+            <Reveal delay={210}>
               <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#fish"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-volt px-6 py-3 text-[14px] font-bold text-black shadow-[0_0_32px_rgba(198,255,74,0.32)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]"
                 >
-                  Browse collection <Arrow className="h-4 w-4" />
+                  Explore varieties <Arrow className="h-4 w-4" />
                 </a>
                 <a
                   href={DEFAULT_WA}
@@ -302,116 +300,61 @@ function Hero() {
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-black/40 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur-md transition hover:border-volt/65 hover:text-volt sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]"
                 >
-                  <WaIcon className="h-4 w-4" /> Message on WhatsApp
+                  <WaIcon className="h-4 w-4" /> Ask live stock
                 </a>
               </div>
             </Reveal>
           </div>
 
-          {/* Right-side Liquid Glass Highlights Card (inspired by reference) */}
-          <Reveal delay={240}>
-            <div
-              className="glass-panel grid grid-cols-2 gap-3.5 rounded-2xl p-4 sm:gap-4 sm:rounded-3xl sm:p-5"
-              aria-label="Farm highlights"
-            >
-              <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 sm:h-10 sm:w-10">
-                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true">
-                    <path
-                      fill="#FF3B30"
-                      d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"
-                    />
-                    <path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
-                  </svg>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-[17px] font-bold leading-tight text-white sm:text-[19px]">
+          {/* Original compact volt-accented Community Pulse card */}
+          <Reveal delay={220}>
+            <div className="glass-panel rounded-2xl p-4 sm:rounded-3xl sm:p-5" aria-label="Farm community stats">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-volt">
+                  Farm Pulse
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-white/70">
+                  <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-volt" /> All-India Courier
+                </span>
+              </div>
+              <div className="mt-3.5 grid grid-cols-3 gap-2 text-center sm:gap-3">
+                <div>
+                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
                     91.6K
                   </div>
-                  <div className="truncate font-mono text-[10px] uppercase tracking-wider text-white/70">
-                    YouTube subs
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
+                    YouTube
                   </div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 sm:h-10 sm:w-10">
-                  <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FD5949" />
-                        <stop offset="50%" stopColor="#D6249F" />
-                        <stop offset="100%" stopColor="#285AEB" />
-                      </linearGradient>
-                    </defs>
-                    <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad)" />
-                    <circle cx="12" cy="12" r="4.2" fill="none" stroke="#FFFFFF" strokeWidth="1.8" />
-                    <circle cx="17.2" cy="6.8" r="1.2" fill="#FFFFFF" />
-                  </svg>
+                <div className="border-x border-white/10 px-1">
+                  <div className="font-display text-[19px] font-bold leading-tight text-volt sm:text-[22px]">
+                    4.7★
+                  </div>
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
+                    Google
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <div className="font-display text-[17px] font-bold leading-tight text-white sm:text-[19px]">
+                <div>
+                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
                     28.7K+
                   </div>
-                  <div className="truncate font-mono text-[10px] uppercase tracking-wider text-white/70">
+                  <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
                     Instagram
                   </div>
                 </div>
               </div>
-
-              <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-volt/30 bg-volt/15 text-volt sm:h-10 sm:w-10">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4.5 w-4.5 sm:h-5 sm:w-5"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z" />
-                  </svg>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-[17px] font-bold leading-tight text-volt sm:text-[19px]">
-                    4.7/5
-                  </div>
-                  <div className="truncate font-mono text-[10px] uppercase tracking-wider text-white/70">
-                    120 reviews
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-300 sm:h-10 sm:w-10">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4.5 w-4.5 sm:h-5 sm:w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.9}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="1" y="4" width="15" height="12" rx="2" />
-                    <path d="M16 8h4l3 3v5h-7V8z" />
-                    <circle cx="5.5" cy="18.5" r="2" />
-                    <circle cx="18.5" cy="18.5" r="2" />
-                  </svg>
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display text-[17px] font-bold leading-tight text-white sm:text-[19px]">
-                    All-India
-                  </div>
-                  <div className="truncate font-mono text-[10px] uppercase tracking-wider text-white/70">
-                    Oxygen packed
-                  </div>
-                </div>
-              </div>
+              <a
+                href="#fish"
+                className="mt-4 flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium text-white/90 transition hover:border-volt/50 hover:text-volt"
+              >
+                <span>{FISH_COLLECTION.length} varieties available</span>
+                <Arrow className="h-3.5 w-3.5" />
+              </a>
             </div>
           </Reveal>
         </div>
 
-        {/* Compact Marquee */}
+        {/* Compact marquee strip */}
         <Reveal delay={180}>
           <div className="mt-5 overflow-hidden rounded-full border border-white/15 bg-black/35 py-2.5 backdrop-blur-md">
             <div className="marquee-track flex w-max gap-7 whitespace-nowrap px-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">
@@ -432,7 +375,7 @@ function Hero() {
   );
 }
 
-/* ---------- collection / showroom ---------- */
+/* ---------- collection ---------- */
 
 function FishCard({
   fish,
@@ -473,7 +416,7 @@ function FishCard({
             aria-label={`View details for ${fish.name}`}
             className="absolute right-2.5 top-2.5 rounded-full border border-white/20 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white/90 backdrop-blur transition hover:border-volt hover:bg-volt hover:text-black"
           >
-            Quick View
+            Details
           </button>
           <span className="absolute bottom-2.5 left-2.5 rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white/85 backdrop-blur">
             {fish.category}
@@ -554,7 +497,7 @@ function QuickViewModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close quick view"
+          aria-label="Close details"
           className="absolute right-3.5 top-3.5 z-10 grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-black/70 text-white backdrop-blur transition hover:border-volt hover:text-volt"
         >
           <svg
@@ -638,7 +581,7 @@ function QuickViewModal({
   );
 }
 
-function Showroom({
+function Collection({
   enquiry,
   toggleEnquiry,
   onSelectForForm,
@@ -660,13 +603,13 @@ function Showroom({
       <Reveal>
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
-            <Kicker>01 · Collection</Kicker>
+            <Kicker>Curated Stock</Kicker>
             <h2 className="mt-2.5 font-display text-[clamp(1.85rem,4vw,3rem)] font-bold tracking-tight text-white">
-              Healthy fish &amp; live feeds
+              Fish varieties &amp; live feeds
             </h2>
           </div>
           <p className="font-mono text-[11.5px] text-white/50">
-            {filtered.length} of {FISH_COLLECTION.length} varieties · Tap any photo for details
+            Showing {filtered.length} of {FISH_COLLECTION.length} · Tap any photo for details
           </p>
         </div>
       </Reveal>
@@ -705,7 +648,7 @@ function Showroom({
       </div>
 
       <p className="mt-5 text-center font-mono text-[11px] text-white/40">
-        Representative visuals · Message us on WhatsApp for real photos of the current batch before ordering.
+        Representative visuals · Ask us on WhatsApp for real batch photos and current pricing.
       </p>
 
       {quickItem && (
@@ -721,95 +664,105 @@ function Showroom({
   );
 }
 
-/* ---------- live delivery / shipping (reference-matched split) ---------- */
+/* ---------- why midhula (distinctive original bento) ---------- */
 
-function Shipping() {
-  const packingHighlights = [
-    {
-      title: "Fresh Oxygen Packing",
-      detail:
-        "Every bag is packed with clean farm water and pure oxygen so your fish stay calm and healthy throughout transit.",
-    },
-    {
-      title: "Leak-Proof Double Bags",
-      detail:
-        "Thick double-layered bags with rounded corners prevent leaks and keep fish safe during courier handling.",
-    },
-    {
-      title: "LIVE FISH Courier Cartons",
-      detail:
-        "Clearly labeled boxes shipped across Kerala and All-India. Confirm dispatch days and terms on WhatsApp before ordering.",
-    },
-  ];
+const WHY_ITEMS = [
+  {
+    badge: "Outdoor & Tank Bred",
+    title: "Hardy, natural stock",
+    desc: "Raised in natural Kerala conditions so your guppies, platies, cichlids and shrimps adapt quickly to home aquariums.",
+  },
+  {
+    badge: "Zero Guesswork",
+    title: "Real batch photos first",
+    desc: "We share live photos, availability and pricing straight on WhatsApp (+91 81291 20437) before you confirm any order.",
+  },
+  {
+    badge: "Safe Transit",
+    title: "Oxygen-packed dispatch",
+    desc: "Live ornamental fish are packed with oxygen for Kerala & All-India courier routes with clear dispatch confirmation.",
+  },
+  {
+    badge: "Community Knowledge",
+    title: "729 Malayalam guides",
+    desc: "Free breeding tutorials, Moina live-culture walkthroughs and feeding guides trusted by 91.6K+ YouTube subscribers.",
+  },
+];
 
+function WhyMidhula() {
   return (
     <section
-      id="shipping"
+      id="why"
       className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
     >
-      <div className="grid items-center gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-card p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[20px]">
-            <img
-              src={SHIPPING_IMG}
-              alt="Healthy ornamental fish raised at Midhula Farm Hut for safe live delivery"
-              loading="lazy"
-              className="aspect-[16/11] w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <span className="absolute bottom-3 left-3 rounded-full border border-volt/35 bg-black/70 px-3.5 py-1.5 font-mono text-[10.5px] uppercase tracking-wider text-volt backdrop-blur">
-              Kerala &amp; All-India Courier
-            </span>
-          </div>
-        </Reveal>
-
+      <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <Reveal>
-            <Kicker>02 · Live Delivery</Kicker>
-            <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold leading-[1.08] tracking-tight text-white">
-              Packed &amp; labeled for safe transit
-            </h2>
-          </Reveal>
-
-          <div className="mt-6 space-y-4">
-            {packingHighlights.map((item, i) => (
-              <Reveal key={item.title} delay={i * 80}>
-                <div className="flex gap-3.5 rounded-2xl border border-white/8 bg-white/[0.025] p-4 transition hover:border-volt/35">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-volt/15 font-mono text-[11px] font-bold text-volt">
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[16px] font-bold text-white">{item.title}</h3>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-white/58">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Kicker>Why Midhula</Kicker>
+          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold tracking-tight text-white">
+            From our tanks, straight to yours
+          </h2>
         </div>
-      </div>
+        <p className="max-w-md text-[14px] text-white/55">
+          Every enquiry is handled personally by the farm — honest batches, healthy fish and practical care guidance.
+        </p>
+      </Reveal>
 
-      {/* 3 Simple Ordering Steps */}
-      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {DELIVERY_STEPS.map((s, i) => (
-          <Reveal key={s.stepNumber} delay={i * 80}>
-            <div className="relative h-full overflow-hidden rounded-[22px] border border-white/10 bg-card p-6 transition hover:-translate-y-1 hover:border-volt/35">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-volt">
-                Step {s.stepNumber}
+      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {WHY_ITEMS.map((item, i) => (
+          <Reveal key={item.title} delay={i * 75}>
+            <div className="flex h-full flex-col rounded-[24px] border border-white/10 bg-card p-6 transition hover:-translate-y-1 hover:border-volt/40">
+              <span className="w-fit rounded-full bg-volt/12 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-volt">
+                {item.badge}
               </span>
-              <h3 className="mt-2 font-display text-[18px] font-bold text-white">{s.title}</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-white/55">{s.description}</p>
+              <h3 className="mt-4 font-display text-[18.5px] font-bold text-white">{item.title}</h3>
+              <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-white/58">{item.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- how to order (original 3-step horizontal flow) ---------- */
+
+function OrderFlow() {
+  return (
+    <section
+      id="order"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+    >
+      <Reveal className="mx-auto max-w-2xl text-center">
+        <Kicker>Safe Dispatch</Kicker>
+        <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold tracking-tight text-white">
+          Order in three simple steps
+        </h2>
+      </Reveal>
+
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {DELIVERY_STEPS.map((s, i) => (
+          <Reveal key={s.stepNumber} delay={i * 90}>
+            <div className="relative h-full overflow-hidden rounded-[24px] border border-white/10 bg-card p-6 sm:p-7 transition hover:-translate-y-1 hover:border-volt/35">
+              <div className="flex items-center justify-between">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-volt/15 font-mono text-[13px] font-bold text-volt ring-1 ring-volt/25">
+                  {s.stepNumber}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-white/35">
+                  Step {i + 1} of 3
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-[19px] font-bold text-white">{s.title}</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-white/58">{s.description}</p>
             </div>
           </Reveal>
         ))}
       </div>
 
       <Reveal delay={140}>
-        <div className="mt-4 rounded-2xl border border-volt/25 bg-volt/[0.05] px-5 py-4 text-center">
-          <p className="mx-auto max-w-4xl text-[13px] leading-relaxed text-white/70">
-            <span className="font-semibold text-volt">Shipping Note:</span> {BRAND.shippingNote}
+        <div className="mt-5 rounded-[22px] border border-volt/25 bg-volt/[0.05] px-5 py-4 text-center sm:px-8 sm:py-5">
+          <p className="mx-auto max-w-4xl text-[13.5px] leading-relaxed text-white/75">
+            <span className="font-semibold text-volt">Dispatch &amp; Oxygen Packing:</span>{" "}
+            {BRAND.shippingNote}
           </p>
         </div>
       </Reveal>
@@ -817,82 +770,7 @@ function Shipping() {
   );
 }
 
-/* ---------- reviews / testimonials ---------- */
-
-function Reviews() {
-  const ratings = [
-    {
-      platform: "Google",
-      score: "4.7/5",
-      base: "120 reviews",
-      note: "Verified Google Business Profile for Midhula Farm Hut.",
-      url: BRAND.googleBusinessUrl,
-    },
-    {
-      platform: "Justdial",
-      score: "4.6/5",
-      base: "121 ratings",
-      note: "Rated by local hobbyists, visitors and buyers.",
-      url: BRAND.googleMapsUrl,
-    },
-    {
-      platform: "YouTube",
-      score: "91.6K",
-      base: "729 videos · 235K+ top guide",
-      note: "Trusted Malayalam breeding & live-feed guides.",
-      url: BRAND.social.youtube.url,
-    },
-  ];
-
-  return (
-    <section
-      id="reviews"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
-    >
-      <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-        <div>
-          <Kicker>03 · Reviews</Kicker>
-          <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold tracking-tight text-white">
-            Trusted by hobbyists across India
-          </h2>
-        </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-volt/10 px-4 py-2">
-          <span className="text-volt">★★★★★</span>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-white/75">
-            Community loved
-          </span>
-        </div>
-      </Reveal>
-
-      <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {ratings.map((r, i) => (
-          <Reveal key={r.platform} delay={i * 90}>
-            <a
-              href={r.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex h-full flex-col items-center rounded-[24px] border border-white/10 bg-card p-7 text-center transition hover:-translate-y-1 hover:border-volt/40"
-            >
-              <div className="text-volt">★★★★★</div>
-              <div className="mt-2.5 font-display text-4xl font-bold text-white sm:text-5xl">
-                {r.score}
-              </div>
-              <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-volt">
-                {r.platform} · {r.base}
-              </div>
-              <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-white/55">{r.note}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-volt group-hover:underline">
-                View profile <Arrow className="h-3.5 w-3.5" />
-              </span>
-            </a>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ---------- guides & community ---------- */
+/* ---------- learning hub & community ---------- */
 
 function Guides() {
   return (
@@ -902,9 +780,9 @@ function Guides() {
     >
       <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <Kicker>04 · YouTube &amp; Community</Kicker>
+          <Kicker>Learning Hub</Kicker>
           <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold tracking-tight text-white">
-            Learn from 729 Malayalam guides
+            729 Malayalam fish care guides
           </h2>
         </div>
         <a
@@ -966,7 +844,7 @@ function Guides() {
       {/* Community Highlights */}
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
-          Latest farm updates &amp; reels
+          Community posts &amp; farm reels
         </h3>
         <div className="flex flex-wrap gap-2">
           <a
@@ -1013,9 +891,15 @@ function Guides() {
   );
 }
 
-/* ---------- our farm / story ---------- */
+/* ---------- our story & verified ratings ---------- */
 
 function Story() {
+  const ratings = [
+    { platform: "Google", score: "4.7/5", detail: "120 reviews", url: BRAND.googleBusinessUrl },
+    { platform: "Justdial", score: "4.6/5", detail: "121 ratings", url: BRAND.googleMapsUrl },
+    { platform: "YouTube", score: "91.6K", detail: "729 guides", url: BRAND.social.youtube.url },
+  ];
+
   return (
     <section
       id="story"
@@ -1055,7 +939,7 @@ function Story() {
 
         <div>
           <Reveal>
-            <Kicker>05 · Our Farm</Kicker>
+            <Kicker>Our Story</Kicker>
             <h2 className="mt-2.5 font-display text-[clamp(1.8rem,3.6vw,2.85rem)] font-bold leading-[1.06] tracking-tight text-white">
               A passion that became an identity.
             </h2>
@@ -1075,20 +959,20 @@ function Story() {
           </Reveal>
 
           <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
-            {[
-              ["91.6K", "YouTube"],
-              ["28.7K+", "Instagram"],
-              ["729", "Guides"],
-            ].map(([n, l]) => (
-              <div
-                key={l}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 text-center"
+            {ratings.map((r) => (
+              <a
+                key={r.platform}
+                href={r.url}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 text-center transition hover:border-volt/45"
               >
-                <div className="font-display text-lg font-bold text-volt sm:text-2xl">{n}</div>
-                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-white/50">
-                  {l}
+                <div className="font-display text-lg font-bold text-volt sm:text-2xl">{r.score}</div>
+                <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-white/75">
+                  {r.platform}
                 </div>
-              </div>
+                <div className="mt-0.5 text-[10px] text-white/45">{r.detail}</div>
+              </a>
             ))}
           </div>
         </div>
@@ -1097,12 +981,12 @@ function Story() {
   );
 }
 
-/* ---------- pricing ---------- */
+/* ---------- batch pricing ---------- */
 
 const PLANS = [
   {
     name: "Hobbyist Starter",
-    desc: "For a first home aquarium.",
+    desc: "For your first home aquarium.",
     perks: [
       "Guppies, platies or swordtails",
       "Beginner-friendly varieties",
@@ -1206,7 +1090,7 @@ function Pricing() {
   );
 }
 
-/* ---------- contact / inquiry ---------- */
+/* ---------- contact / enquiry ---------- */
 
 function Contact({
   selectedFish,
@@ -1222,7 +1106,7 @@ function Contact({
     >
       <div className="grid gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-card p-5 sm:p-8 lg:grid-cols-2 lg:p-12">
         <Reveal>
-          <Kicker>06 · Visit / Order</Kicker>
+          <Kicker>Get In Touch</Kicker>
           <h2 className="mt-2.5 font-display text-[clamp(1.85rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-tight text-white">
             Ready to add colour to your tank?
           </h2>
@@ -1332,7 +1216,7 @@ function Contact({
   );
 }
 
-/* ---------- structured multi-column footer (reference-matched) ---------- */
+/* ---------- footer ---------- */
 
 function Footer() {
   return (
@@ -1343,7 +1227,7 @@ function Footer() {
             <img
               src={LOGO_SRC}
               alt="Midhula Farm Hut logo"
-              className="h-10 w-10 rounded-full object-cover ring-1 ring-white/20"
+              className="h-10 w-10 rounded-full object-cover ring-1 ring-volt/40"
             />
             <div>
               <div className="font-display text-[16px] font-bold leading-tight">
@@ -1372,7 +1256,7 @@ function Footer() {
         </div>
 
         <div>
-          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">Explore</h4>
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">Navigate</h4>
           <ul className="mt-3 space-y-2 text-[13.5px] text-white/65">
             {NAV.map(([label, href]) => (
               <li key={href}>
@@ -1385,7 +1269,7 @@ function Footer() {
         </div>
 
         <div>
-          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">Farm Stock</h4>
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-volt">Varieties</h4>
           <ul className="mt-3 space-y-2 text-[13.5px] text-white/65">
             <li>
               <a href="#fish" className="transition hover:text-volt">
@@ -1464,19 +1348,19 @@ function Footer() {
 
       <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-white/10 px-4 pt-6 text-center font-mono text-[11px] text-white/40 sm:flex-row sm:px-6 lg:px-8">
         <span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span>
-        <span>Nooluvally, Chembuchira · Thrissur, Kerala</span>
+        <span>{BRAND.shortLocation}</span>
       </div>
     </footer>
   );
 }
 
-/* ---------- mobile bottom navigation dock (inspired by reference) ---------- */
+/* ---------- mobile quick navigation dock ---------- */
 
 function MobileBottomDock() {
   const [active, setActive] = useState("top");
 
   useEffect(() => {
-    const ids = ["top", "fish", "shipping", "guides", "contact"];
+    const ids = ["top", "fish", "order", "guides", "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -1518,9 +1402,9 @@ function MobileBottomDock() {
       ),
     },
     {
-      id: "shipping",
-      href: "#shipping",
-      label: "Delivery",
+      id: "order",
+      href: "#order",
+      label: "Order",
       icon: (
         <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth={1.9}>
           <rect x="1" y="4" width="15" height="12" rx="2" />
@@ -1543,7 +1427,7 @@ function MobileBottomDock() {
     {
       id: "contact",
       href: "#contact",
-      label: "Order",
+      label: "Chat",
       icon: (
         <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth={1.9}>
           <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" />
@@ -1607,13 +1491,13 @@ export default function App() {
       <Navbar enquiryCount={enquiry.length} />
       <Hero />
       <main>
-        <Showroom
+        <Collection
           enquiry={enquiry}
           toggleEnquiry={toggleEnquiry}
           onSelectForForm={handleSelectForForm}
         />
-        <Shipping />
-        <Reviews />
+        <WhyMidhula />
+        <OrderFlow />
         <Guides />
         <Story />
         <Pricing />
