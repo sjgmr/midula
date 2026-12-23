@@ -241,25 +241,22 @@ function Hero() {
     <section
       id="top"
       aria-label="Midhula Farm Hut Hero"
-      className="hero-backdrop relative flex min-h-[72svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[78svh] sm:pt-24 sm:pb-7 lg:min-h-[84svh]"
+      className="hero-backdrop relative flex min-h-[68svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[72svh] sm:pt-24 sm:pb-7 lg:min-h-[78svh] lg:max-h-[86svh] xl:min-h-[580px]"
     >
-      {/* Bright, scaled-down hero video with seamless feathered edges */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-        <div className="relative flex h-full w-full max-w-[1160px] items-center justify-center px-0 sm:px-4">
-          <video
-            src={HERO_VIDEO_SRC}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            aria-label="Midhula Farm Hut ornamental fish swimming"
-            className="hero-video-frame h-auto max-h-[76%] w-[92%] object-contain opacity-100 sm:w-[82%] md:w-[76%] lg:w-[72%] xl:w-[68%]"
-          />
-        </div>
+      {/* Full-bleed video sized proportionally to 16:9 so fish are framed naturally without over-zooming */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <video
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Midhula Farm Hut ornamental fish swimming"
+          className="hero-video-frame h-full w-full object-cover object-center opacity-100"
+        />
         {/* Light bottom-only scrim keeps the animated video vivid and text crisp */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/82 via-[#090a09]/12 to-transparent" />
-        <div className="absolute -top-28 left-1/2 h-[22rem] w-[42rem] -translate-x-1/2 rounded-full bg-volt/10 blur-[120px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/85 via-[#090a09]/18 to-[#090a09]/20" />
       </div>
 
       {/* Original Hero Content — zero address, compact vertical rhythm */}
