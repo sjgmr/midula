@@ -44,6 +44,19 @@ body {
   background: #c6ff4a;
 }
 
+/* Consistent responsive page container utilizing desktop width cleanly */
+.site-container {
+  width: min(94%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+@media (min-width: 1536px) {
+  .site-container {
+    width: min(92%, 1600px);
+  }
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

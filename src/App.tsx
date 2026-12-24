@@ -124,7 +124,7 @@ function Navbar({ enquiryCount }: { enquiryCount: number }) {
           : "border-b border-white/5 bg-[#090a09]/30 py-3 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="site-container flex items-center justify-between">
         <a href="#top" className="flex shrink-0 items-center gap-2.5">
           <img
             src={LOGO_SRC}
@@ -260,9 +260,9 @@ function Hero() {
       </div>
 
       {/* Original Hero Content — compact vertical rhythm, zero excess negative space */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-end gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
-          <div className="max-w-2xl">
+      <div className="site-container relative z-10">
+        <div className="grid items-end gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8 xl:grid-cols-[1.4fr_0.6fr]">
+          <div className="max-w-3xl">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-volt backdrop-blur-md sm:px-3.5 sm:text-[10.5px]">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-volt" />
@@ -277,7 +277,7 @@ function Hero() {
             </Reveal>
 
             <Reveal delay={140}>
-              <p className="hero-text-shadow mt-2.5 max-w-xl text-[clamp(0.9rem,1.15vw,1.04rem)] leading-relaxed text-white/90">
+              <p className="hero-text-shadow mt-2.5 max-w-2xl text-[clamp(0.9rem,1.15vw,1.04rem)] leading-relaxed text-white/90">
                 From fancy guppies and show bettas to shrimps, monster fish and live Moina cultures
                 — bred naturally and shipped oxygen-packed across Kerala &amp; India.
               </p>
@@ -596,7 +596,7 @@ function Collection({
   );
 
   return (
-    <section id="fish" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+    <section id="fish" className="site-container scroll-mt-20 pt-10 sm:pt-14">
       <Reveal>
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
@@ -612,7 +612,7 @@ function Collection({
       </Reveal>
 
       <Reveal delay={80}>
-        <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <div className="no-scrollbar -mx-3 mt-5 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {FISH_CATEGORIES.map((c) => (
             <button
               key={c}
@@ -630,7 +630,7 @@ function Collection({
         </div>
       </Reveal>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 2xl:grid-cols-4">
         {filtered.map((f, i) => (
           <Reveal key={f.id} delay={(i % 3) * 70}>
             <FishCard
@@ -690,7 +690,7 @@ function WhyMidhula() {
   return (
     <section
       id="why"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+      className="site-container scroll-mt-20 pt-18 sm:pt-22"
     >
       <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -727,7 +727,7 @@ function OrderFlow() {
   return (
     <section
       id="order"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+      className="site-container scroll-mt-20 pt-18 sm:pt-22"
     >
       <Reveal className="mx-auto max-w-2xl text-center">
         <Kicker>Safe Dispatch</Kicker>
@@ -773,7 +773,7 @@ function Guides() {
   return (
     <section
       id="guides"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+      className="site-container scroll-mt-20 pt-18 sm:pt-22"
     >
       <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -900,7 +900,7 @@ function Story() {
   return (
     <section
       id="story"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+      className="site-container scroll-mt-20 pt-18 sm:pt-22"
     >
       <div className="grid items-center gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-card p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12">
         <Reveal className="relative">
@@ -1018,7 +1018,7 @@ function Pricing() {
   return (
     <section
       id="pricing"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-18 sm:px-6 sm:pt-22 lg:px-8"
+      className="site-container scroll-mt-20 pt-18 sm:pt-22"
     >
       <Reveal className="mx-auto max-w-2xl text-center">
         <Kicker>Batch Pricing</Kicker>
@@ -1099,7 +1099,7 @@ function Contact({
   return (
     <section
       id="contact"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-18 sm:px-6 sm:py-22 lg:px-8"
+      className="site-container scroll-mt-20 py-18 sm:py-22"
     >
       <div className="grid gap-8 overflow-hidden rounded-[28px] border border-white/10 bg-card p-5 sm:p-8 lg:grid-cols-2 lg:p-12">
         <Reveal>
@@ -1218,7 +1218,7 @@ function Contact({
 function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#070807] pt-12 pb-24 lg:pb-10">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div className="site-container grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2.5 text-white">
             <img
@@ -1343,7 +1343,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-2 border-t border-white/10 px-4 pt-6 text-center font-mono text-[11px] text-white/40 sm:flex-row sm:px-6 lg:px-8">
+      <div className="site-container mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-center font-mono text-[11px] text-white/40 sm:flex-row">
         <span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span>
         <span>{BRAND.shortLocation}</span>
       </div>
