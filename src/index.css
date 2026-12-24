@@ -1,18 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-volt: #a3e635;
-  --color-volt-dim: #84cc16;
+  --font-display: "Plus Jakarta Sans", "Inter", "Noto Sans Malayalam", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Malayalam", ui-sans-serif, system-ui, sans-serif;
   --color-ink: #090b09;
-  --color-surface: #151a15;
-  --color-card: #1c231c;
-  --color-text-primary: #e8eee5;
-  --color-text-secondary: #a0aa9c;
-  --color-line: #292f29;
+  --color-surface: #121712;
+  --color-elevated: #191f19;
+  --color-card: #202720;
+  --color-volt: #a3e635;
+  --color-text-primary: #f1f4ee;
+  --color-text-secondary: #a5ada2;
+  --color-text-muted: #788176;
+  --color-line: #2a322a;
 }
 
 html {
@@ -23,7 +23,7 @@ html {
 
 body {
   background: #090b09;
-  color: #e8eee5;
+  color: #f1f4ee;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -39,7 +39,14 @@ body {
   outline-offset: 2px;
 }
 
-/* Native full-page scroll-snap container (flexible on mobile, mandatory on desktop) */
+/* Reusable responsive container system: ~92% width, max 1440px */
+.site-container {
+  width: min(92%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+/* Native CSS scroll-snap container */
 .snap-container {
   height: 100svh;
   overflow-y: auto;
@@ -65,26 +72,19 @@ body {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  padding-block: clamp(4.75rem, 8vh, 6rem) clamp(2.25rem, 5vh, 3.5rem);
 }
 
 @media (max-width: 1023px) {
   .snap-page {
     scroll-snap-stop: normal;
     overflow: visible;
+    padding-block: 5rem 3rem;
   }
 }
 
-/* Consistent responsive container width inside each full-screen page */
-.site-container {
-  width: min(94%, 1440px);
-  margin-inline: auto;
-  padding-inline: clamp(0.75rem, 1.8vw, 1.5rem);
-}
-
-@media (min-width: 1536px) {
-  .site-container {
-    width: min(92%, 1600px);
-  }
+.snap-page-hero {
+  padding-block: 0;
 }
 
 .no-scrollbar {
@@ -102,34 +102,26 @@ body {
   background: #090b09;
 }
 .snap-container::-webkit-scrollbar-thumb {
-  background: #292f29;
+  background: #2a322a;
   border-radius: 999px;
 }
 .snap-container::-webkit-scrollbar-thumb:hover {
   background: #a3e635;
 }
 
-/* Hero video framing: bright, crisp, proportional */
 .hero-video-frame {
-  filter: brightness(1.18) contrast(1.06) saturate(1.08);
+  filter: brightness(1.16) contrast(1.06) saturate(1.06);
 }
 
 .hero-text-shadow {
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.52);
 }
 
-.glass-panel {
-  background: rgba(21, 26, 21, 0.62);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid #292f29;
-}
-
-/* Cinematic restrained reveal animations */
+/* Subtle restrained motion */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 .reveal.in {
@@ -137,30 +129,18 @@ body {
   transform: none;
 }
 
-@keyframes pulse-dot {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-.pulse-dot {
-  animation: pulse-dot 1.9s ease-in-out infinite;
-}
-
 @keyframes scroll-cue {
   0%, 100% {
     transform: translateY(0);
-    opacity: 0.85;
+    opacity: 0.9;
   }
   50% {
-    transform: translateY(7px);
-    opacity: 0.4;
+    transform: translateY(6px);
+    opacity: 0.45;
   }
 }
 .scroll-cue {
-  animation: scroll-cue 2.1s ease-in-out infinite;
+  animation: scroll-cue 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -174,7 +154,6 @@ body {
     transform: none;
     transition: none;
   }
-  .pulse-dot,
   .scroll-cue {
     animation: none;
   }
