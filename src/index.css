@@ -30,6 +30,11 @@ body {
   color: #090a09;
 }
 
+:focus-visible {
+  outline: 2px solid #c6ff4a;
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
