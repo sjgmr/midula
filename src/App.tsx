@@ -241,9 +241,9 @@ function Hero() {
     <section
       id="top"
       aria-label="Midhula Farm Hut Hero"
-      className="hero-backdrop relative flex min-h-[68svh] flex-col justify-end overflow-hidden pt-20 pb-5 sm:min-h-[72svh] sm:pt-24 sm:pb-7 lg:min-h-[78svh] lg:max-h-[86svh] xl:min-h-[580px]"
+      className="hero-backdrop relative flex min-h-[56svh] flex-col justify-end overflow-hidden pt-18 pb-4 sm:min-h-[62svh] sm:pt-22 sm:pb-5 lg:min-h-[68svh] lg:max-h-[82svh] lg:pt-24 lg:pb-6 xl:min-h-[520px]"
     >
-      {/* Full-bleed video sized proportionally to 16:9 so fish are framed naturally without over-zooming */}
+      {/* Full-bleed video sized proportionally to 16:9 (1280x720) across all screen sizes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <video
           src={HERO_VIDEO_SRC}
@@ -252,42 +252,42 @@ function Hero() {
           muted
           playsInline
           preload="auto"
-          aria-label="Midhula Farm Hut ornamental fish swimming"
+          aria-label="Midhula Farm Hut ornamental fish moving in a circle"
           className="hero-video-frame h-full w-full object-cover object-center opacity-100"
         />
         {/* Light bottom-only scrim keeps the animated video vivid and text crisp */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/85 via-[#090a09]/18 to-[#090a09]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090a09]/85 via-[#090a09]/18 to-[#090a09]/15" />
       </div>
 
-      {/* Original Hero Content — zero address, compact vertical rhythm */}
+      {/* Original Hero Content — compact vertical rhythm, zero excess negative space */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-end gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
+        <div className="grid items-end gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-black/35 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.22em] text-volt backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-volt backdrop-blur-md sm:px-3.5 sm:text-[10.5px]">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-volt" />
                 Ornamental Fish &amp; Live Feeds
               </span>
             </Reveal>
 
             <Reveal delay={70}>
-              <h1 className="hero-text-shadow mt-3.5 font-display text-[clamp(2.2rem,5.4vw,4.6rem)] font-bold leading-[1.0] tracking-tight text-white">
+              <h1 className="hero-text-shadow mt-2.5 font-display text-[clamp(2rem,5vw,4.35rem)] font-bold leading-[1.02] tracking-tight text-white">
                 Living colour, <span className="text-volt">raised with care.</span>
               </h1>
             </Reveal>
 
             <Reveal delay={140}>
-              <p className="hero-text-shadow mt-3 max-w-xl text-[clamp(0.92rem,1.2vw,1.06rem)] leading-relaxed text-white/90">
+              <p className="hero-text-shadow mt-2.5 max-w-xl text-[clamp(0.9rem,1.15vw,1.04rem)] leading-relaxed text-white/90">
                 From fancy guppies and show bettas to shrimps, monster fish and live Moina cultures
                 — bred naturally and shipped oxygen-packed across Kerala &amp; India.
               </p>
             </Reveal>
 
             <Reveal delay={210}>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#fish"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-volt px-6 py-3 text-[14px] font-bold text-black shadow-[0_0_32px_rgba(198,255,74,0.32)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-volt px-5 py-2.5 text-[14px] font-bold text-black shadow-[0_0_28px_rgba(198,255,74,0.3)] transition hover:-translate-y-0.5 hover:brightness-105 sm:w-auto sm:px-7 sm:py-3 sm:text-[15px]"
                 >
                   Explore varieties <Arrow className="h-4 w-4" />
                 </a>
@@ -295,7 +295,7 @@ function Hero() {
                   href={DEFAULT_WA}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-black/40 px-6 py-3 text-[14px] font-semibold text-white backdrop-blur-md transition hover:border-volt/65 hover:text-volt sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-black/40 px-5 py-2.5 text-[14px] font-semibold text-white backdrop-blur-md transition hover:border-volt/65 hover:text-volt sm:w-auto sm:px-7 sm:py-3 sm:text-[15px]"
                 >
                   <WaIcon className="h-4 w-4" /> Ask live stock
                 </a>
@@ -305,8 +305,8 @@ function Hero() {
 
           {/* Original compact volt-accented Community Pulse card */}
           <Reveal delay={220}>
-            <div className="glass-panel rounded-2xl p-4 sm:rounded-3xl sm:p-5" aria-label="Farm community stats">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <div className="glass-panel rounded-2xl p-3.5 sm:rounded-3xl sm:p-4.5" aria-label="Farm community stats">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-volt">
                   Farm Pulse
                 </span>
@@ -314,9 +314,9 @@ function Hero() {
                   <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-volt" /> All-India Courier
                 </span>
               </div>
-              <div className="mt-3.5 grid grid-cols-3 gap-2 text-center sm:gap-3">
+              <div className="mt-3 grid grid-cols-3 gap-2 text-center sm:gap-3">
                 <div>
-                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
+                  <div className="font-display text-[18px] font-bold leading-tight text-white sm:text-[21px]">
                     91.6K
                   </div>
                   <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
@@ -324,7 +324,7 @@ function Hero() {
                   </div>
                 </div>
                 <div className="border-x border-white/10 px-1">
-                  <div className="font-display text-[19px] font-bold leading-tight text-volt sm:text-[22px]">
+                  <div className="font-display text-[18px] font-bold leading-tight text-volt sm:text-[21px]">
                     4.7★
                   </div>
                   <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
@@ -332,7 +332,7 @@ function Hero() {
                   </div>
                 </div>
                 <div>
-                  <div className="font-display text-[19px] font-bold leading-tight text-white sm:text-[22px]">
+                  <div className="font-display text-[18px] font-bold leading-tight text-white sm:text-[21px]">
                     28.7K+
                   </div>
                   <div className="mt-0.5 font-mono text-[9.5px] uppercase tracking-wider text-white/60">
@@ -342,7 +342,7 @@ function Hero() {
               </div>
               <a
                 href="#fish"
-                className="mt-4 flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium text-white/90 transition hover:border-volt/50 hover:text-volt"
+                className="mt-3 flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-[12px] font-medium text-white/90 transition hover:border-volt/50 hover:text-volt"
               >
                 <span>{FISH_COLLECTION.length} varieties available</span>
                 <Arrow className="h-3.5 w-3.5" />
@@ -353,7 +353,7 @@ function Hero() {
 
         {/* Compact marquee strip */}
         <Reveal delay={180}>
-          <div className="mt-5 overflow-hidden rounded-full border border-white/15 bg-black/35 py-2.5 backdrop-blur-md">
+          <div className="mt-4 overflow-hidden rounded-full border border-white/15 bg-black/35 py-2 backdrop-blur-md">
             <div className="marquee-track flex w-max gap-7 whitespace-nowrap px-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">
               {Array.from({ length: 2 }).map((_, k) => (
                 <span key={k} className="flex gap-7">
@@ -596,7 +596,7 @@ function Collection({
   );
 
   return (
-    <section id="fish" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-14 sm:px-6 sm:pt-18 lg:px-8">
+    <section id="fish" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8">
       <Reveal>
         <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
