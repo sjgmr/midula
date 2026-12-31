@@ -45,8 +45,13 @@ jobs:
               ls -lh "$OUT" || true
               file "$OUT" || true
             fi
-            echo "=== ffprobe ==="
-            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT" || echo "ffprobe failed exit:$?"
+            echo "=== probe (if ffprobe present) ==="
+            if command -v ffprobe >/dev/null; then
+              ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT" || true
+            else
+              echo "ffprobe not installed; validating via python header check"
+              python3 -c "d=open('$OUT','rb').read(16); print('header:', d); assert d[4:8]==b'ftyp', 'not mp4'"
+            fi
           } 2>&1 | tee download-debug.log
 
       - name: Commit result (video on success, debug log on failure)
@@ -54,7 +59,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           SIZE=$(stat -c%s public/hero-video-new.mp4 2>/dev/null || echo 0)
-          if [ "$SIZE" -ge 1000000 ] && ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 public/hero-video-new.mp4 >/dev/null 2>&1; then
+          if [ "$SIZE" -ge 1000000 ] && python3 -c "d=open('public/hero-video-new.mp4','rb').read(16); assert d[4:8]==b'ftyp', 'not mp4'" 2>/dev/null; then
             rm -f download-debug.log cookies.txt
             git add public/hero-video-new.mp4
             git commit -m "chore: fetch new hero video from Google Drive (VIDEO-2026-12-24-01-08-59.mp4)"
