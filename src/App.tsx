@@ -181,7 +181,7 @@ function HeroVideo() {
         disablePictureInPicture
         aria-hidden="true"
         tabIndex={-1}
-        className="hero-video-frame h-full w-full object-cover object-[68%_center] md:object-center"
+        className="hero-video-frame h-full w-full object-cover object-center"
       />
     </div>
   );
