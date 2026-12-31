@@ -15,7 +15,8 @@ const SITE_URL = "https://midula-one.vercel.app/";
 const STORY_IMG =
   "https://images.pexels.com/photos/38852348/pexels-photo-38852348.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const HERO_VIDEO_SRC = "./hero-video.mp4";
-const LOGO_SRC = "./logo.jpg";
+const HERO_POSTER_SRC = "./hero-poster.jpg";
+const LOGO_SRC = "./logo-160.jpg";
 const DEFAULT_WA = buildWhatsAppUrl(
   "Hello Midhula Farm Hut, I would like to enquire about current ornamental fish availability, prices and delivery details."
 );
@@ -126,6 +127,64 @@ function Kicker({ children }: { children: ReactNode }) {
 function scrollToPage(pageId: string) {
   const el = document.getElementById(pageId);
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- hero background video (poster-first, plays only when visible) ---------- */
+
+function HeroVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const wrap = wrapRef.current;
+    if (!video || !wrap) return;
+    // Respect reduced-motion and data-saver: keep the static poster only.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+
+    let visible = false;
+    const play = () => {
+      if (!video.src) video.src = HERO_VIDEO_SRC;
+      video.play().catch(() => undefined);
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) play();
+        else video.pause();
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(wrap);
+    const onVisibility = () => {
+      if (document.hidden) video.pause();
+      else if (visible) play();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  return (
+    <div ref={wrapRef} className="absolute inset-0">
+      <video
+        ref={videoRef}
+        poster={HERO_POSTER_SRC}
+        loop
+        muted
+        playsInline
+        preload="none"
+        disablePictureInPicture
+        aria-hidden="true"
+        tabIndex={-1}
+        className="hero-video-frame h-full w-full object-cover object-[68%_center] md:object-center"
+      />
+    </div>
+  );
 }
 
 /* ---------- fixed header ---------- */
@@ -615,7 +674,7 @@ function CatalogueDrawer({
                       <img
                         src={fish.imageSrc}
                         alt={fish.imageAlt}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="aspect-[16/10] w-full cursor-pointer object-cover"
                         onClick={() => onSelectDetails(fish)}
                       />
@@ -898,16 +957,7 @@ export default function App() {
         {/* PAGE 01 – CINEMATIC HERO */}
         <section id="page-01" className="snap-page bg-[#090B09]">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <video
-              src={HERO_VIDEO_SRC}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-label="Midhula Farm Hut ornamental fish"
-              className="hero-video-frame h-full w-full object-cover object-center"
-            />
+            <HeroVideo />
             <div className="absolute inset-0 bg-gradient-to-t from-[#090B09]/92 via-[#090B09]/28 to-[#090B09]/45" />
           </div>
 
@@ -994,7 +1044,7 @@ export default function App() {
                     <img
                       src={v.img}
                       alt={v.label}
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                       className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#090B09]/90 via-[#090B09]/20 to-transparent" />
@@ -1043,7 +1093,7 @@ export default function App() {
                         <img
                           src={fish.imageSrc}
                           alt={fish.imageAlt}
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           onClick={() => setDetailsFish(fish)}
                           className="aspect-[4/3] w-full cursor-pointer object-cover transition duration-500 group-hover:scale-105"
                         />
@@ -1136,7 +1186,7 @@ export default function App() {
                   <img
                     src={STORY_IMG}
                     alt="Midhula Farm Hut planted breeding aquarium"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="aspect-[16/12] w-full object-cover"
                   />
                 </div>
@@ -1212,7 +1262,7 @@ export default function App() {
                     <img
                       src={photo.src}
                       alt={photo.title}
-                      loading="lazy"
+                      loading="lazy" decoding="async"
                       className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#090B09]/85 via-transparent to-transparent" />
