@@ -958,32 +958,31 @@ export default function App() {
         <section id="page-01" className="snap-page bg-[#090B09]">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <HeroVideo />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090B09]/92 via-[#090B09]/38 to-[#090B09]/45" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#090B09]/55 via-[#090B09]/10 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090B09]/92 via-[#090B09]/28 to-[#090B09]/45" />
           </div>
 
-          <div className="site-container relative z-10 flex flex-1 flex-col justify-end pb-12 pt-28 sm:pb-16 lg:justify-center lg:pb-20 lg:pt-16">
-            <div className="max-w-2xl lg:max-w-[34rem]">
+          <div className="site-container relative z-10 flex flex-1 flex-col justify-end pt-24 pb-10 sm:pb-14">
+            <div className="max-w-3xl">
               <Reveal>
                 <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-volt">
                   Midhula Farm Hut · Ornamental Fish &amp; Live Feeds
                 </p>
               </Reveal>
               <Reveal delay={80}>
-                <h1 className="hero-text-shadow mt-4 font-display text-[clamp(2.5rem,6vw,5.1rem)] font-bold leading-[0.98] tracking-tight text-[#E8EEE5]">
+                <h1 className="hero-text-shadow mt-4 font-display text-[clamp(2.5rem,6.5vw,5.4rem)] font-bold leading-[0.98] tracking-tight text-[#E8EEE5]">
                   Living colour.
                   <br />
                   <span className="text-volt">Raised with care.</span>
                 </h1>
               </Reveal>
               <Reveal delay={150}>
-                <p className="hero-text-shadow mt-6 max-w-lg text-[clamp(0.98rem,1.35vw,1.13rem)] leading-relaxed text-[#E8EEE5]/88">
-                  Farm-bred bettas, guppies, platies, shrimps and live feeds — lovingly raised
-                  in Thrissur and sent oxygen-packed to aquariums across India.
+                <p className="hero-text-shadow mt-5 max-w-xl text-[clamp(0.98rem,1.35vw,1.16rem)] leading-relaxed text-[#E8EEE5]/88">
+                  Discover beautiful ornamental fish, rare varieties, shrimps and live feeds,
+                  carefully raised for aquarium enthusiasts.
                 </p>
               </Reveal>
               <Reveal delay={220}>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-7 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => scrollToPage("page-02")}
@@ -1006,12 +1005,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => scrollToPage("page-02")}
-              className="mt-12 flex w-fit cursor-pointer items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#A0AA9C] hover:text-volt"
+              className="scroll-cue mt-10 flex w-fit cursor-pointer items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-[#A0AA9C] hover:text-volt"
               aria-label="Scroll to fish varieties"
             >
-              <span className="h-px w-10 bg-volt/60" aria-hidden="true" />
               <span>Scroll to explore</span>
-              <span className="scroll-cue" aria-hidden="true">↓</span>
+              <span>↓</span>
             </button>
           </div>
         </section>
@@ -1537,7 +1535,7 @@ export default function App() {
                   Ornamental and edible fish breeding farm in Thrissur, Kerala — safely
                   oxygen-packed for hobbyists across India.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-7 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => setCatalogueCat("All")}
