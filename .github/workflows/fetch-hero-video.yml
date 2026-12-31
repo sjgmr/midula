@@ -16,24 +16,55 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download video from Google Drive
+        continue-on-error: true
         run: |
-          pip install -q gdown
-          gdown --id 1nD11ZVF8LiPI2LvbdDlgoR34NLEDyjY7 -O public/hero-video-new.mp4
-          ls -lh public/
-          file public/hero-video-new.mp4 || true
+          ID=1nD11ZVF8LiPI2LvbdDlgoR34NLEDyjY7
+          OUT=public/hero-video-new.mp4
+          {
+            echo "=== attempt 1: curl uc export=download confirm=t ==="
+            curl -sL -c cookies.txt -b cookies.txt -A "Mozilla/5.0" \
+              -w "\nHTTP:%{http_code} SIZE:%{size_download} URL:%{url_effective}\n" \
+              "https://drive.google.com/uc?export=download&id=${ID}&confirm=t" -o "$OUT" || echo "curl1 exit:$?"
+            ls -lh "$OUT" || true
+            file "$OUT" || true
+            head -c 300 "$OUT" | strings | head -5 || true
+            SIZE=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+            if [ "$SIZE" -lt 1000000 ]; then
+              echo "=== attempt 2: gdown ==="
+              python3 -m pip install -q gdown 2>&1 | tail -3 || pip install -q gdown 2>&1 | tail -3 || true
+              gdown --id "$ID" -O "$OUT" 2>&1 || python3 -m gdown --id "$ID" -O "$OUT" 2>&1 || echo "gdown exit:$?"
+              ls -lh "$OUT" || true
+              file "$OUT" || true
+            fi
+            SIZE=$(stat -c%s "$OUT" 2>/dev/null || echo 0)
+            if [ "$SIZE" -lt 1000000 ]; then
+              echo "=== attempt 3: drive.usercontent direct ==="
+              curl -sL -A "Mozilla/5.0" \
+                -w "\nHTTP:%{http_code} SIZE:%{size_download}\n" \
+                "https://drive.usercontent.google.com/download?id=${ID}&export=download&confirm=t" -o "$OUT" || echo "curl3 exit:$?"
+              ls -lh "$OUT" || true
+              file "$OUT" || true
+            fi
+            echo "=== ffprobe ==="
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "$OUT" || echo "ffprobe failed exit:$?"
+          } 2>&1 | tee download-debug.log
 
-      - name: Probe video
-        run: |
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate,duration -show_entries format=duration,size -of default=noprint_wrappers=1 public/hero-video-new.mp4 || true
-
-      - name: Commit downloaded video
+      - name: Commit result (video on success, debug log on failure)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/hero-video-new.mp4
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
+          SIZE=$(stat -c%s public/hero-video-new.mp4 2>/dev/null || echo 0)
+          if [ "$SIZE" -ge 1000000 ] && ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 public/hero-video-new.mp4 >/dev/null 2>&1; then
+            rm -f download-debug.log cookies.txt
+            git add public/hero-video-new.mp4
             git commit -m "chore: fetch new hero video from Google Drive (VIDEO-2026-12-24-01-08-59.mp4)"
             git push
+            echo "VIDEO_OK size=$SIZE"
+          else
+            rm -f public/hero-video-new.mp4
+            git add download-debug.log
+            git commit -m "chore: drive download debug log (fetch failed)"
+            git push
+            echo "VIDEO_FAIL size=$SIZE"
+            exit 1
           fi
