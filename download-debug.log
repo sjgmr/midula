@@ -1,0 +1,13 @@
+=== attempt 1: curl uc export=download confirm=t ===
+
+HTTP:200 SIZE:8726029 URL:https://drive.usercontent.google.com/download?id=1nD11ZVF8LiPI2LvbdDlgoR34NLEDyjY7&export=download
+-rw-r--r-- 1 runner runner 8.4M Dec 31 17:19 public/hero-video-new.mp4
+public/hero-video-new.mp4: ISO Media, MP4 v2 [ISO 14496-14]
+ftypmp42
+mp42isom
+beam
+moov
+lmvhd
+=== ffprobe ===
+/home/runner/work/_temp/10f99c31-a71c-4899-8f22-cee835ee6954.sh: line 29: ffprobe: command not found
+ffprobe failed exit:127
