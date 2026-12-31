@@ -13,6 +13,17 @@
       content="Midhula Farm Hut, ornamental fish farm Kerala, Thrissur fish farm, fancy guppies Kerala, betta fish India, moina live culture, artemia, live fish courier India"
     />
     <link rel="canonical" href="https://midula-one.vercel.app/" />
+    <!-- Performance: warm connections for fonts/images, load fonts via <link> (not CSS @import) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.pexels.com" />
+    <link rel="preconnect" href="https://img.youtube.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <!-- Hero poster paints instantly (fast LCP) while the video streams in behind it -->
+    <link rel="preload" as="image" href="./hero-poster.jpg" fetchpriority="high" />
     <link rel="icon" type="image/jpeg" href="./logo.jpg" />
     <link rel="apple-touch-icon" href="./logo.jpg" />
 
