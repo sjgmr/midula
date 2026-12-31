@@ -1,0 +1,39 @@
+name: Fetch hero video from Google Drive
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-hero-video.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download video from Google Drive
+        run: |
+          pip install -q gdown
+          gdown --id 1nD11ZVF8LiPI2LvbdDlgoR34NLEDyjY7 -O public/hero-video-new.mp4
+          ls -lh public/
+          file public/hero-video-new.mp4 || true
+
+      - name: Probe video
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name,r_frame_rate,duration -show_entries format=duration,size -of default=noprint_wrappers=1 public/hero-video-new.mp4 || true
+
+      - name: Commit downloaded video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/hero-video-new.mp4
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: fetch new hero video from Google Drive (VIDEO-2026-12-24-01-08-59.mp4)"
+            git push
+          fi
